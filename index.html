@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3 Months Together 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+.container{
+  background:rgba(0,0,0,0.7);
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  max-width:95%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.hidden{display:none;}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff5fa2,#ff85c2);
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  margin:5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+img{
+  max-width:90%;
+  border-radius:20px;
+  margin-top:15px;
+}
+
+.love-text{
+  font-size:1.4rem;
+  margin-top:15px;
+  color:#ffb6d9;
+}
+
+.heart,.petal{
+  position:fixed;
+  font-size:22px;
+  animation:float 7s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:1;}
+  100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div class="container" id="lock">
+  <h2>Enter Password 💌</h2>
+  <input id="pwd" type="password" placeholder="Only for Apshara"
+    style="padding:10px;border-radius:10px;border:none;width:80%;margin-top:10px">
+  <br><br>
+  <button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="container hidden" id="main">
+  <h1>I LOVE YOU INFINITY APSHARA 💙♾️💗</h1>
+
+  <!-- Days Together -->
+  <p id="counter" style="font-size:1.2rem;color:#ffd6e8;margin-top:10px"></p>
+
+  <button onclick="showLove()">Press Me</button>
+  
+  <br><br>
+
+  <!-- Music Buttons -->
+  <div id="musicControls">
+    <button onclick="playMusic('love-music1.mp3')">Song 1 🎵</button>
+    <button onclick="playMusic('love-music2.mp3')">Song 2 🎵</button>
+    <button onclick="playMusic('love-music3.mp3')">Song 3 🎵</button>
+  </div>
+
+  <!-- Photo Slideshow -->
+  <div id="slideshow" class="hidden">
+    <img id="slide" src="" alt="Love Image">
+    <br>
+    <button onclick="prevSlide()">⬅️ Previous</button>
+    <button onclick="nextSlide()">Next ➡️</button>
+    <div class="love-text" id="typing"></div>
+    <p id="personalMsg" style="color:#ffd6e8;font-size:1.1rem"></p>
+  </div>
+</div>
+
+<!-- Audio Element -->
+<audio id="music" loop>
+  <source src="love-music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Password unlock
+function unlock(){
+  const pwdInput = document.getElementById("pwd");
+  const lockDiv = document.getElementById("lock");
+  const mainDiv = document.getElementById("main");
+  if(pwdInput.value === "apshara"){
+    lockDiv.style.display = "none";
+    mainDiv.style.display = "block";
+    updateCounter();
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+// Play selected music
+function playMusic(file){
+  const music = document.getElementById("music");
+  music.src = file;
+  music.play();
+}
+
+// Photo slideshow
+const slides = [
+  "your-image1.jpg",
+  "your-image2.jpg",
+  "your-image3.jpg"
+];
+let currentSlide = 0;
+
+function showLove(){
+  const slideshow = document.getElementById("slideshow");
+  slideshow.style.display = "block";
+  document.getElementById("slide").src = slides[currentSlide];
+  hearts();
+  typeText();
+}
+
+function nextSlide(){
+  currentSlide = (currentSlide + 1) % slides.length;
+  document.getElementById("slide").src = slides[currentSlide];
+}
+
+function prevSlide(){
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  document.getElementById("slide").src = slides[currentSlide];
+}
+
+// Hearts & petals animation
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },400);
+  setInterval(()=>{
+    let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),7000);
+  },600);
+}
+
+// Typing message
+function typeText(){
+  const typing = document.getElementById("typing");
+  const personalMsg = document.getElementById("personalMsg");
+  let text="I Love youuuuu moreeeee APSHARA 💗";
+  let i=0;
+  typing.innerHTML="";
+  let t=setInterval(()=>{
+    typing.innerHTML+=text[i++];
+    if(i===text.length){
+      clearInterval(t);
+      personalMsg.innerText=
+      "These 3 months with you have been the happiest days of my life. Thank you for choosing me, loving me, and staying with me. Here’s to us and many more months together ♾️💗";
+    }
+  },80);
+}
+
+// Days together counter
+function updateCounter(){
+  const counter = document.getElementById("counter");
+  const startDate = new Date("2025-09-24"); // Relationship start date
+  const today = new Date();
+  const diffTime = today - startDate;
+  const diffDays = Math.floor(diffTime / (1000*60*60*24));
+  const months = Math.floor(diffDays/30);
+  counter.innerText = `Together: ${months} months ${diffDays%30} days 💗`;
+}
+</script>
+</body>
+</html>
